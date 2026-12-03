@@ -18,18 +18,14 @@ from langgraph.types import interrupt
 from backend.state.schemas import AgentState
 
 
-# ==========================================
 # 1. CONFIGURATION
-# ==========================================
 
 REPORT_DIRECTORY = Path("data/reports")
 
 REPORT_PATH = REPORT_DIRECTORY / "research_report.pdf"
 
 
-# ==========================================
 # 2. GENERATE PDF
-# ==========================================
 
 def generate_pdf(report: str) -> str:
 
@@ -117,9 +113,7 @@ def generate_pdf(report: str) -> str:
     return str(REPORT_PATH)
 
 
-# ==========================================
 # 3. TOOL EXECUTOR NODE
-# ==========================================
 
 def tool_executor_node(state: AgentState):
 

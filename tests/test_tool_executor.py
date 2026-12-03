@@ -9,9 +9,7 @@ from backend.state.schemas import AgentState
 from backend.agents.tool_executor import tool_executor_node
 
 
-# ==========================================
 # 1. BUILD A SMALL TEST GRAPH
-# ==========================================
 
 def build_test_graph():
 
@@ -34,9 +32,7 @@ def build_test_graph():
     return graph
 
 
-# ==========================================
 # 2. SAMPLE STATE
-# ==========================================
 
 def get_initial_state():
 
@@ -88,9 +84,7 @@ when implemented with appropriate human oversight.
     }
 
 
-# ==========================================
 # 3. TEST HUMAN APPROVAL
-# ==========================================
 
 def test_approval():
 
@@ -221,9 +215,7 @@ def test_rejection():
     print("\nHuman Rejection Test: PASSED")
 
 
-# ==========================================
 # 5. MAIN
-# ==========================================
 
 if __name__ == "__main__":
 

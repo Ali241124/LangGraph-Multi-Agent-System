@@ -40,9 +40,7 @@ def test_checkpoint_persistence():
         }
     }
 
-    # ==========================================
     # STEP 1: START WORKFLOW
-    # ==========================================
 
     print("\nSTEP 1: STARTING WORKFLOW")
 
@@ -71,9 +69,7 @@ def test_checkpoint_persistence():
     # The first SQLite connection is now closed.
     print("\nSQLite connection closed.")
 
-    # ==========================================
     # STEP 2: REOPEN SQLITE AND RECOVER STATE
-    # ==========================================
 
     print("\nSTEP 2: REOPENING SQLITE DATABASE")
 
@@ -109,9 +105,7 @@ def test_checkpoint_persistence():
             set(recovered_agents)
         ), "Previously completed agents were not recovered."
 
-        # ==========================================
         # STEP 3: RESUME INTERRUPTED WORKFLOW
-        # ==========================================
 
         print("\nSTEP 3: RESUMING WORKFLOW")
 
@@ -122,9 +116,7 @@ def test_checkpoint_persistence():
 
         print("Workflow resumed successfully.")
 
-        # ==========================================
         # STEP 4: VERIFY FINAL STATE
-        # ==========================================
 
         print("\nSTEP 4: VERIFYING FINAL RESULTS")
 
@@ -147,9 +139,7 @@ def test_checkpoint_persistence():
 
         assert final_result["next_agent"] == "finish"
 
-        # ==========================================
         # STEP 5: VERIFY PDF
-        # ==========================================
 
         pdf_path = Path(
             "data/reports/research_report.pdf"

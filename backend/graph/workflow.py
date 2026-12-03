@@ -12,9 +12,7 @@ from backend.agents.writer import writer_node
 from backend.agents.tool_executor import tool_executor_node
 
 
-# ==========================================
 # 1. WORKFLOW ROUTING
-# ==========================================
 
 def route_after_supervisor(state: AgentState):
 
@@ -37,9 +35,7 @@ def route_after_supervisor(state: AgentState):
     return next_agent
 
 
-# ==========================================
 # 2. BUILD LANGGRAPH WORKFLOW
-# ==========================================
 
 def build_workflow(checkpointer=None):
 

@@ -6,16 +6,12 @@ from langchain_ollama import ChatOllama
 from backend.state.schemas import AgentState
 
 
-# ==========================================
 # 1. WRITER CONFIGURATION
-# ==========================================
 
 MODEL_NAME = "qwen2.5:1.5b"
 
 
-# ==========================================
 # 2. STRUCTURED REPORT OUTPUT
-# ==========================================
 
 class ReportResult(BaseModel):
 
@@ -56,9 +52,7 @@ class ReportResult(BaseModel):
     )
 
 
-# ==========================================
 # 3. WRITER SYSTEM PROMPT
-# ==========================================
 
 WRITER_PROMPT = """
 You are the Writer Agent in a multi-agent AI system.
@@ -97,9 +91,7 @@ structured format.
 """
 
 
-# ==========================================
 # 4. INITIALIZE WRITER MODEL
-# ==========================================
 
 def build_writer_chain():
 
@@ -116,9 +108,7 @@ def build_writer_chain():
     return writer
 
 
-# ==========================================
 # 5. FORMAT FINAL REPORT
-# ==========================================
 
 def format_report(response: ReportResult) -> str:
 
@@ -169,9 +159,7 @@ def format_report(response: ReportResult) -> str:
     return report.strip()
 
 
-# ==========================================
 # 6. WRITER NODE
-# ==========================================
 
 def writer_node(state: AgentState):
 

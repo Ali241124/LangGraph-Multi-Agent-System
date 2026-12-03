@@ -3,9 +3,7 @@ from typing import TypedDict, Annotated, Literal, NotRequired
 import operator
 
 
-# ==========================================
 # 1. AGENT DEFINITIONS
-# ==========================================
 
 AgentName = Literal[
     "supervisor",
@@ -23,9 +21,7 @@ RoutingTarget = Literal[
     "finish"
 ]
 
-# ==========================================
 # 2. WORKFLOW STATUS
-# ==========================================
 
 WorkflowStatus = Literal[
     "pending",
@@ -36,9 +32,7 @@ WorkflowStatus = Literal[
 ]
 
 
-# ==========================================
 # 3. APPROVAL STATUS
-# ==========================================
 
 ApprovalStatus = Literal[
     "not_requested",
@@ -48,9 +42,7 @@ ApprovalStatus = Literal[
 ]
 
 
-# ==========================================
 # 4. APPROVAL REQUEST STRUCTURE
-# ==========================================
 
 class ApprovalRequest(TypedDict):
     action: str
@@ -58,9 +50,7 @@ class ApprovalRequest(TypedDict):
     requested_by: str
 
 
-# ==========================================
 # 5. MAIN SHARED STATE
-# ==========================================
 
 class AgentState(TypedDict):
 

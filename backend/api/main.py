@@ -11,9 +11,7 @@ from backend.graph.workflow import build_workflow
 from backend.graph.checkpointer import get_checkpointer
 
 
-# ==========================================
 # 1. APPLICATION LIFECYCLE
-# ==========================================
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -40,9 +38,7 @@ async def lifespan(app: FastAPI):
     print("LangGraph API shutting down.")
 
 
-# ==========================================
 # 2. FASTAPI APPLICATION
-# ==========================================
 
 app = FastAPI(
     title="LangGraph Multi-Agent Research System",
@@ -55,9 +51,7 @@ app = FastAPI(
 )
 
 
-# ==========================================
 # 3. REQUEST SCHEMAS
-# ==========================================
 
 class WorkflowRequest(BaseModel):
 
@@ -75,9 +69,7 @@ class ApprovalRequest(BaseModel):
     )
 
 
-# ==========================================
 # 4. HELPER FUNCTIONS
-# ==========================================
 
 def get_graph():
 
@@ -168,9 +160,7 @@ def run_workflow_background(thread_id: str, initial_state: dict):
         traceback.print_exc()
 
 
-# ==========================================
 # 5. HEALTH CHECK
-# ==========================================
 
 @app.get("/api/v1/health")
 def health_check():
@@ -182,9 +172,7 @@ def health_check():
     }
 
 
-# ==========================================
 # 6. START WORKFLOW
-# ==========================================
 
 
 @app.post("/api/v1/workflows", status_code=202)
@@ -237,9 +225,7 @@ def start_workflow(
     }
 
 
-# ==========================================
 # 7. GET WORKFLOW STATUS
-# ==========================================
 
 @app.get("/api/v1/workflows/{thread_id}")
 def get_workflow_status(thread_id: str):
@@ -313,9 +299,7 @@ def get_workflow_status(thread_id: str):
         "errors": values.get("errors", [])
     }
 
-# ==========================================
 # 8. HUMAN APPROVAL ENDPOINT
-# ==========================================
 
 @app.post("/api/v1/workflows/{thread_id}/approval")
 def submit_approval(
@@ -408,9 +392,7 @@ def submit_approval(
 
 
 
-# ==========================================
 # 9. GET GENERATED REPORT
-# ==========================================
 
 @app.get("/api/v1/workflows/{thread_id}/report")
 def get_workflow_report(thread_id: str):

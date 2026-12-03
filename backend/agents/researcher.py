@@ -6,16 +6,12 @@ from langchain_ollama import ChatOllama
 from backend.state.schemas import AgentState
 
 
-# ==========================================
 # 1. RESEARCHER CONFIGURATION
-# ==========================================
 
 MODEL_NAME = "qwen2.5:1.5b"
 
 
-# ==========================================
 # 2. STRUCTURED RESEARCH OUTPUT
-# ==========================================
 
 class ResearchResult(BaseModel):
 
@@ -48,9 +44,7 @@ class ResearchResult(BaseModel):
     )
 
 
-# ==========================================
 # 3. RESEARCHER SYSTEM PROMPT
-# ==========================================
 
 RESEARCHER_PROMPT = """
 You are the Researcher Agent in a multi-agent AI system.
@@ -86,9 +80,7 @@ Return your findings using the required structured format.
 """
 
 
-# ==========================================
 # 4. INITIALIZE RESEARCHER MODEL
-# ==========================================
 
 def build_researcher_chain():
 
@@ -105,9 +97,7 @@ def build_researcher_chain():
     return researcher
 
 
-# ==========================================
 # 5. RESEARCHER NODE
-# ==========================================
 
 def researcher_node(state: AgentState):
 

@@ -8,9 +8,7 @@ from backend.graph.workflow import build_workflow
 from backend.graph.checkpointer import get_checkpointer
 
 
-# ==========================================
 # 1. INITIAL WORKFLOW STATE
-# ==========================================
 
 def get_initial_state():
 
@@ -33,9 +31,7 @@ def get_initial_state():
     }
 
 
-# ==========================================
 # 2. COMPLETE WORKFLOW TEST
-# ==========================================
 
 def test_complete_workflow():
 
@@ -61,9 +57,7 @@ def test_complete_workflow():
 
         print("\nSTARTING WORKFLOW...")
 
-        # ----------------------------------
         # STEP 1: START WORKFLOW
-        # ----------------------------------
 
         paused_result = graph.invoke(
             get_initial_state(),
@@ -88,9 +82,7 @@ def test_complete_workflow():
 
         print(approval_data)
 
-        # ----------------------------------
         # STEP 2: HUMAN APPROVAL
-        # ----------------------------------
 
         print("\nHUMAN DECISION: APPROVED")
 
@@ -103,9 +95,7 @@ def test_complete_workflow():
             config=config
         )
 
-        # ----------------------------------
         # STEP 3: VERIFY ALL AGENTS
-        # ----------------------------------
 
         print("\nWORKFLOW RESULTS")
         print("=" * 70)
@@ -125,9 +115,7 @@ def test_complete_workflow():
             final_result["approval_status"]
         )
 
-        # ----------------------------------
         # STEP 4: DISPLAY EXECUTION LOG
-        # ----------------------------------
 
         print("\nEXECUTION LOG")
         print("-" * 70)
@@ -135,9 +123,7 @@ def test_complete_workflow():
         for log in final_result["execution_log"]:
             print("-", log)
 
-        # ----------------------------------
         # STEP 5: VERIFY GENERATED REPORT
-        # ----------------------------------
 
         report = final_result["report"]
 
@@ -147,9 +133,7 @@ def test_complete_workflow():
 
         assert "Recommendations" in report
 
-        # ----------------------------------
         # STEP 6: VERIFY PDF
-        # ----------------------------------
 
         pdf_path = Path(
             "data/reports/research_report.pdf"
@@ -162,9 +146,7 @@ def test_complete_workflow():
         print("\nPDF GENERATED:", pdf_path)
         print("PDF SIZE:", pdf_path.stat().st_size, "bytes")
 
-        # ----------------------------------
         # STEP 7: FINAL ASSERTIONS
-        # ----------------------------------
 
         completed = set(
             final_result["completed_agents"]

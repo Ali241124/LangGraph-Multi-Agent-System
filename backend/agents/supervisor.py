@@ -9,16 +9,12 @@ from langchain_ollama import ChatOllama
 from backend.state.schemas import AgentState
 
 
-# ==========================================
 # 1. SUPERVISOR CONFIGURATION
-# ==========================================
 
 MODEL_NAME = "qwen2.5:1.5b"
 
 
-# ==========================================
 # 2. STRUCTURED SUPERVISOR RESPONSE
-# ==========================================
 
 class SupervisorDecision(BaseModel):
 
@@ -41,9 +37,7 @@ class SupervisorDecision(BaseModel):
     )
 
 
-# ==========================================
 # 3. SUPERVISOR SYSTEM PROMPT
-# ==========================================
 
 SUPERVISOR_PROMPT = """
 You are the Supervisor Agent in a multi-agent AI system.
@@ -87,9 +81,7 @@ Do not execute tools yourself.
 """
 
 
-# ==========================================
 # 4. INITIALIZE LOCAL LLM
-# ==========================================
 
 def build_supervisor_chain():
 
@@ -106,9 +98,7 @@ def build_supervisor_chain():
     return supervisor
 
 
-# ==========================================
 # 5. DETERMINE ALLOWED NEXT AGENTS
-# ==========================================
 
 def get_allowed_next_agents(state: AgentState):
 
@@ -145,9 +135,7 @@ def get_allowed_next_agents(state: AgentState):
     return {"finish"}
 
 
-# ==========================================
 # 6. SUPERVISOR NODE
-# ==========================================
 
 def supervisor_node(state: AgentState):
 
@@ -182,9 +170,7 @@ def supervisor_node(state: AgentState):
         ("human", json.dumps(context, indent=2))
     ])
 
-    # ======================================
     # VALIDATE AND SELECT ROUTING DECISION
-    # ======================================
 
     # If only one route is allowed, use it directly.
     # This prevents the LLM from selecting an already
@@ -211,9 +197,7 @@ def supervisor_node(state: AgentState):
     # Preserve the original plan after initial planning.
     plan = state.get("plan") or response.plan
 
-    # ======================================
     # RETURN STATE UPDATE
-    # ======================================
 
     return {
 

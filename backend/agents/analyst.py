@@ -6,16 +6,12 @@ from langchain_ollama import ChatOllama
 from backend.state.schemas import AgentState
 
 
-# ==========================================
 # 1. ANALYST CONFIGURATION
-# ==========================================
 
 MODEL_NAME = "qwen2.5:1.5b"
 
 
-# ==========================================
 # 2. STRUCTURED ANALYSIS OUTPUT
-# ==========================================
 
 class AnalysisResult(BaseModel):
 
@@ -44,9 +40,7 @@ class AnalysisResult(BaseModel):
     )
 
 
-# ==========================================
 # 3. ANALYST SYSTEM PROMPT
-# ==========================================
 
 ANALYST_PROMPT = """
 You are the Analyst Agent in a multi-agent AI system.
@@ -80,9 +74,7 @@ Return your analysis using the required structured format.
 """
 
 
-# ==========================================
 # 4. INITIALIZE ANALYST MODEL
-# ==========================================
 
 def build_analyst_chain():
 
@@ -99,9 +91,7 @@ def build_analyst_chain():
     return analyst
 
 
-# ==========================================
 # 5. ANALYST NODE
-# ==========================================
 
 def analyst_node(state: AgentState):
 
