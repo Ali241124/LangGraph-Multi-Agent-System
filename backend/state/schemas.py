@@ -52,6 +52,7 @@ class ApprovalRequest(TypedDict):
 
 # 5. MAIN SHARED STATE
 
+
 class AgentState(TypedDict):
 
     # Required initial information
