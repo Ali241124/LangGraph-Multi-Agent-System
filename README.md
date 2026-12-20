@@ -8,7 +8,7 @@ A supervisor-based multi-agent workflow built with **LangGraph**, **LangChain + 
 - **Research Agent** (`backend/agents/researcher.py`): Gathers research findings for the user's request.
 - **Analysis Agent** (`backend/agents/analyst.py`): Analyzes findings, benefits, challenges, and insights.
 - **Writer Agent** (`backend/agents/writer.py`): Produces a structured report.
-- **Tool Executor Agent** (`backend/agents/tool_executor.py`): Uses `langgraph.types.interrupt` to request human approval before generating and saving the PDF report (`data/reports/research_report.pdf`).
+- **Tool Executor Agent** (`backend/agents/tool_executor.py`): Uses `langgraph.types.interrupt` to request human approval before generating and saving the PDF report. Each task saves its own file at `data/reports/research_report_{task_id}.pdf`.
 
 ## Setup
 

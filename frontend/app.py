@@ -176,12 +176,21 @@ if st.session_state.thread_id:
             report_text = state.get("report")
             if report_text:
                 st.markdown(report_text)
-                pdf_path = Path("data/reports/research_report.pdf")
+
+                # Each task saves its own PDF; prefer the path the
+                # workflow recorded, then a task-based name as fallback.
+                pdf_path = Path(
+                    state.get("report_path")
+                    or f"data/reports/research_report_{st.session_state.thread_id}.pdf"
+                )
+                if not pdf_path.exists():
+                    pdf_path = Path("data/reports/research_report.pdf")
+
                 if pdf_path.exists():
                     st.download_button(
                         label="Download PDF Report",
                         data=pdf_path.read_bytes(),
-                        file_name="research_report.pdf",
+                        file_name=pdf_path.name,
                         mime="application/pdf",
                     )
             else:

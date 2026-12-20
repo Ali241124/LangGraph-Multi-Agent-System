@@ -296,7 +296,11 @@ def get_workflow_status(thread_id: str):
             "execution_log", []
         ),
 
-        "errors": values.get("errors", [])
+        "errors": values.get("errors", []),
+
+        "report": values.get("report"),
+
+        "report_path": values.get("report_path")
     }
 
 # 8. HUMAN APPROVAL ENDPOINT
@@ -427,5 +431,7 @@ def get_workflow_report(thread_id: str):
 
         "status": values.get("status"),
 
-        "report": report
+        "report": report,
+
+        "report_path": values.get("report_path")
     }

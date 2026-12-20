@@ -33,3 +33,7 @@ Thumbs.db
 # Generated files
 *.pdf
 *.docx
+
+# Freebuff (moved from .freebuff/.gitignore)
+.freebuff/
+/project-id

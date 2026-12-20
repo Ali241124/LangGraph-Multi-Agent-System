@@ -133,10 +133,11 @@ def test_complete_workflow():
 
         assert "Recommendations" in report
 
-        # STEP 6: VERIFY PDF
+        # STEP 6: VERIFY PDF (one file per task)
 
         pdf_path = Path(
-            "data/reports/research_report.pdf"
+            final_result.get("report_path")
+            or "data/reports/research_report.pdf"
         )
 
         assert pdf_path.exists()

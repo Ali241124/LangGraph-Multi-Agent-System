@@ -139,10 +139,11 @@ def test_checkpoint_persistence():
 
         assert final_result["next_agent"] == "finish"
 
-        # STEP 5: VERIFY PDF
+        # STEP 5: VERIFY PDF (one file per task)
 
         pdf_path = Path(
-            "data/reports/research_report.pdf"
+            final_result.get("report_path")
+            or "data/reports/research_report.pdf"
         )
 
         assert pdf_path.exists(), "PDF was not generated."

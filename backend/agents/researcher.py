@@ -86,7 +86,8 @@ def build_researcher_chain():
 
     llm = ChatOllama(
         model=MODEL_NAME,
-        temperature=0
+        temperature=0,
+        num_predict=1500,
     )
 
     researcher = llm.with_structured_output(

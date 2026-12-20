@@ -80,7 +80,8 @@ def build_analyst_chain():
 
     llm = ChatOllama(
         model=MODEL_NAME,
-        temperature=0
+        temperature=0,
+        num_predict=600,
     )
 
     analyst = llm.with_structured_output(

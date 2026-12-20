@@ -87,7 +87,8 @@ def build_supervisor_chain():
 
     llm = ChatOllama(
         model=MODEL_NAME,
-        temperature=0
+        temperature=0,
+        num_predict=150,
     )
 
     supervisor = llm.with_structured_output(

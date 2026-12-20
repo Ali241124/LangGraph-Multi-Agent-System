@@ -75,6 +75,9 @@ class AgentState(TypedDict):
 
     execution_result: NotRequired[str]
 
+    # Unique PDF location for this task
+    report_path: NotRequired[str]
+
     # Reducer fields: accumulate information
     completed_agents: Annotated[list[str], operator.add]
     execution_log: Annotated[list[str], operator.add]
