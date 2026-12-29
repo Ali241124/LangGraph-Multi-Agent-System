@@ -11,7 +11,7 @@ from backend.state.schemas import AgentState
 
 # 1. SUPERVISOR CONFIGURATION
 
-MODEL_NAME = "qwen2.5:1.5b"
+MODEL_NAME = "llama3.2:1b"
 
 
 # 2. STRUCTURED SUPERVISOR RESPONSE

@@ -8,7 +8,7 @@ from backend.state.schemas import AgentState
 
 # 1. WRITER CONFIGURATION
 
-MODEL_NAME = "qwen2.5:1.5b"
+MODEL_NAME = "llama3.2:1b"
 
 
 # 2. STRUCTURED REPORT OUTPUT
@@ -98,7 +98,7 @@ def build_writer_chain():
     llm = ChatOllama(
         model=MODEL_NAME,
         temperature=0,
-        num_predict=1200,
+        num_predict=800,
     )
 
     writer = llm.with_structured_output(

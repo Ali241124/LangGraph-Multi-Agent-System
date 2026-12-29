@@ -8,7 +8,7 @@ from backend.state.schemas import AgentState
 
 # 1. ANALYST CONFIGURATION
 
-MODEL_NAME = "qwen2.5:1.5b"
+MODEL_NAME = "llama3.2:1b"
 
 
 # 2. STRUCTURED ANALYSIS OUTPUT
@@ -81,7 +81,7 @@ def build_analyst_chain():
     llm = ChatOllama(
         model=MODEL_NAME,
         temperature=0,
-        num_predict=600,
+        num_predict=900,
     )
 
     analyst = llm.with_structured_output(
