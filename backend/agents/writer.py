@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
 
 from backend.state.schemas import AgentState
+from backend.agents.llm_utils import invoke_structured_with_retry
 
 
 # 1. WRITER CONFIGURATION
@@ -231,10 +232,24 @@ based on the provided information.
 
     # Generate report
 
-    response = writer.invoke([
-        ("system", WRITER_PROMPT),
-        ("human", context)
-    ])
+    response = invoke_structured_with_retry(
+        writer,
+        [
+            ("system", WRITER_PROMPT),
+            ("human", context)
+        ],
+        [
+            "title",
+            "executive_summary",
+            "introduction",
+            "research_findings",
+            "benefits_and_applications",
+            "challenges_and_limitations",
+            "analytical_insights",
+            "recommendations",
+            "conclusion"
+        ]
+    )
 
     # Format report
 

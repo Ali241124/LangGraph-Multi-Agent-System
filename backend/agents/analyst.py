@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
 
 from backend.state.schemas import AgentState
+from backend.agents.llm_utils import invoke_structured_with_retry
 
 
 # 1. ANALYST CONFIGURATION
@@ -138,10 +139,21 @@ Produce insights, evaluations, recommendations, and a conclusion.
 
     # Generate structured analysis
 
-    response = analyst.invoke([
-        ("system", ANALYST_PROMPT),
-        ("human", context)
-    ])
+    response = invoke_structured_with_retry(
+        analyst,
+        [
+            ("system", ANALYST_PROMPT),
+            ("human", context)
+        ],
+        [
+            "key_insights",
+            "benefits_analysis",
+            "challenges_analysis",
+            "impact_assessment",
+            "recommendations",
+            "conclusion"
+        ]
+    )
 
     # Format analysis into readable text
 

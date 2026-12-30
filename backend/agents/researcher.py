@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from langchain_ollama import ChatOllama
 
 from backend.state.schemas import AgentState
+from backend.agents.llm_utils import invoke_structured_with_retry
 
 
 # 1. RESEARCHER CONFIGURATION
@@ -131,10 +132,22 @@ Your task is to conduct the research stage only.
 Return structured research findings.
 """
 
-    response = researcher.invoke([
-        ("system", RESEARCHER_PROMPT),
-        ("human", context)
-    ])
+    response = invoke_structured_with_retry(
+        researcher,
+        [
+            ("system", RESEARCHER_PROMPT),
+            ("human", context)
+        ],
+        [
+            "research_topic",
+            "summary",
+            "key_concepts",
+            "findings",
+            "benefits",
+            "challenges",
+            "research_gaps"
+        ]
+    )
 
     # Convert structured research into readable text
 
