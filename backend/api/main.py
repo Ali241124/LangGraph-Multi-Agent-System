@@ -272,6 +272,17 @@ def get_workflow_status(thread_id: str):
     elif job_status in {"queued", "running"}:
         workflow_status = job_status
 
+    # The tool_executor node is interrupted before it can write its
+    # state update, so "pending" is derived from the active interrupt.
+    if approval_required:
+        approval_status = "pending"
+
+    else:
+        approval_status = values.get(
+            "approval_status",
+            "not_requested"
+        )
+
     return {
 
         "thread_id": thread_id,
@@ -285,6 +296,8 @@ def get_workflow_status(thread_id: str):
         ),
 
         "approval_required": approval_required,
+
+        "approval_status": approval_status,
 
         "approval_request": (
             interrupts[0]
