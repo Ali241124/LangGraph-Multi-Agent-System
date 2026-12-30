@@ -8,7 +8,7 @@ from backend.state.schemas import AgentState
 
 # 1. WRITER CONFIGURATION
 
-MODEL_NAME = "llama3.2:3b"
+MODEL_NAME = "llama3.2:1b"
 
 
 # 2. STRUCTURED REPORT OUTPUT
