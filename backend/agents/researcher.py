@@ -8,7 +8,7 @@ from backend.state.schemas import AgentState
 
 # 1. RESEARCHER CONFIGURATION
 
-MODEL_NAME = "llama3.2:1b"
+MODEL_NAME = "qwen2.5:1.5b"
 
 
 # 2. STRUCTURED RESEARCH OUTPUT
@@ -16,30 +16,37 @@ MODEL_NAME = "llama3.2:1b"
 class ResearchResult(BaseModel):
 
     research_topic: str = Field(
+        default="",
         description="The main topic being researched."
     )
 
     summary: str = Field(
+        default="",
         description="A concise overview of the research topic."
     )
 
     key_concepts: list[str] = Field(
+        default_factory=list,
         description="Important concepts related to the topic."
     )
 
     findings: list[str] = Field(
+        default_factory=list,
         description="Detailed research findings and observations."
     )
 
     benefits: list[str] = Field(
+        default_factory=list,
         description="Potential benefits and applications."
     )
 
     challenges: list[str] = Field(
+        default_factory=list,
         description="Challenges, risks, and limitations."
     )
 
     research_gaps: list[str] = Field(
+        default_factory=list,
         description="Areas that need further research."
     )
 
@@ -67,7 +74,9 @@ IMPORTANT RULES:
 - Be informative and technically accurate.
 - Use clear and professional language.
 - Organize findings logically.
-- Avoid unnecessary repetition.
+- Keep each list item to 1-2 sentences.
+- Use at most 5 items per list field.
+- Do not repeat or restate the same idea.
 - Do not invent statistics, studies, papers, URLs,
   references, or citations.
 - You are currently working without live web access.
@@ -77,6 +86,8 @@ IMPORTANT RULES:
 - Do not perform external actions.
 
 Return your findings using the required structured format.
+Fill every field, keeping the output compact so it
+completes within the token limit.
 """
 
 
@@ -87,6 +98,7 @@ def build_researcher_chain():
     llm = ChatOllama(
         model=MODEL_NAME,
         temperature=0,
+        num_ctx=8192,
         num_predict=900,
     )
 

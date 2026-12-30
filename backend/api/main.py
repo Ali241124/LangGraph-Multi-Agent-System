@@ -298,6 +298,10 @@ def get_workflow_status(thread_id: str):
 
         "errors": values.get("errors", []),
 
+        "research_findings": values.get("research_findings"),
+
+        "analysis": values.get("analysis"),
+
         "report": values.get("report"),
 
         "report_path": values.get("report_path")

@@ -11,7 +11,7 @@ from backend.state.schemas import AgentState
 
 # 1. SUPERVISOR CONFIGURATION
 
-MODEL_NAME = "llama3.2:1b"
+MODEL_NAME = "qwen2.5:1.5b"
 
 
 # 2. STRUCTURED SUPERVISOR RESPONSE
@@ -88,6 +88,7 @@ def build_supervisor_chain():
     llm = ChatOllama(
         model=MODEL_NAME,
         temperature=0,
+        num_ctx=4096,
         num_predict=150,
     )
 

@@ -8,7 +8,7 @@ from backend.state.schemas import AgentState
 
 # 1. WRITER CONFIGURATION
 
-MODEL_NAME = "llama3.2:1b"
+MODEL_NAME = "qwen2.5:1.5b"
 
 
 # 2. STRUCTURED REPORT OUTPUT
@@ -16,38 +16,47 @@ MODEL_NAME = "llama3.2:1b"
 class ReportResult(BaseModel):
 
     title: str = Field(
+        default="",
         description="Professional title of the research report."
     )
 
     executive_summary: str = Field(
+        default="",
         description="Concise overview of the complete report."
     )
 
     introduction: str = Field(
+        default="",
         description="Introduction and background of the topic."
     )
 
     research_findings: list[str] = Field(
+        default_factory=list,
         description="Important findings from the research."
     )
 
     benefits_and_applications: list[str] = Field(
+        default_factory=list,
         description="Benefits and practical applications."
     )
 
     challenges_and_limitations: list[str] = Field(
+        default_factory=list,
         description="Challenges and limitations."
     )
 
     analytical_insights: list[str] = Field(
+        default_factory=list,
         description="Important insights derived from the analysis."
     )
 
     recommendations: list[str] = Field(
+        default_factory=list,
         description="Practical recommendations."
     )
 
     conclusion: str = Field(
+        default="",
         description="Final conclusion of the report."
     )
 
@@ -77,7 +86,10 @@ WRITING RULES:
 - Maintain a logical flow between sections.
 - Use the research and analysis provided.
 - Preserve important information.
-- Avoid unnecessary repetition.
+- Keep each list item to 1-2 sentences.
+- Use at most 5 items per list field.
+- Do not repeat or restate the same idea across items
+  or sections.
 - Do not invent statistics, research papers, references,
   URLs, or citations.
 - Do not introduce unsupported claims.
@@ -87,7 +99,8 @@ WRITING RULES:
 - Do not save or export files.
 
 Return the completed report using the required
-structured format.
+structured format. Fill every field, keeping the
+output compact so it completes within the token limit.
 """
 
 
@@ -98,7 +111,8 @@ def build_writer_chain():
     llm = ChatOllama(
         model=MODEL_NAME,
         temperature=0,
-        num_predict=1200,
+        num_ctx=8192,
+        num_predict=900,
     )
 
     writer = llm.with_structured_output(
@@ -113,48 +127,62 @@ def build_writer_chain():
 
 def format_report(response: ReportResult) -> str:
 
+    def items(list_field: list[str]) -> str:
+
+        if not list_field:
+            return "(No items generated.)"
+
+        return chr(10).join('- ' + item for item in list_field)
+
+    def text(text_field: str) -> str:
+
+        if not text_field:
+            return "(No content generated.)"
+
+        return text_field
+
     report = f"""
-# {response.title}
+# {response.title or "Research Report"}
 
 
 ## 1. Executive Summary
 
-{response.executive_summary}
+{text(response.executive_summary)}
 
 
 ## 2. Introduction
 
-{response.introduction}
+{text(response.introduction)}
 
 
 ## 3. Research Findings
 
-{chr(10).join('- ' + item for item in response.research_findings)}
+{items(response.research_findings)}
 
 
 ## 4. Benefits and Applications
 
-{chr(10).join('- ' + item for item in response.benefits_and_applications)}
+{items(response.benefits_and_applications)}
 
 
 ## 5. Challenges and Limitations
 
-{chr(10).join('- ' + item for item in response.challenges_and_limitations)}
+{items(response.challenges_and_limitations)}
 
 
 ## 6. Analytical Insights
 
-{chr(10).join('- ' + item for item in response.analytical_insights)}
+{items(response.analytical_insights)}
 
 
 ## 7. Recommendations
 
-{chr(10).join('- ' + item for item in response.recommendations)}
+{items(response.recommendations)}
 
 
 ## 8. Conclusion
 
-{response.conclusion}
+{text(response.conclusion)}
 """
 
     return report.strip()

@@ -8,7 +8,7 @@ from backend.state.schemas import AgentState
 
 # 1. ANALYST CONFIGURATION
 
-MODEL_NAME = "llama3.2:1b"
+MODEL_NAME = "qwen2.5:1.5b"
 
 
 # 2. STRUCTURED ANALYSIS OUTPUT
@@ -16,26 +16,32 @@ MODEL_NAME = "llama3.2:1b"
 class AnalysisResult(BaseModel):
 
     key_insights: list[str] = Field(
+        default_factory=list,
         description="Important insights derived from the research."
     )
 
     benefits_analysis: list[str] = Field(
+        default_factory=list,
         description="Detailed evaluation of the identified benefits."
     )
 
     challenges_analysis: list[str] = Field(
+        default_factory=list,
         description="Detailed evaluation of the identified challenges."
     )
 
     impact_assessment: str = Field(
+        default="",
         description="Overall assessment of the topic's impact."
     )
 
     recommendations: list[str] = Field(
+        default_factory=list,
         description="Practical recommendations based on the research."
     )
 
     conclusion: str = Field(
+        default="",
         description="A concise analytical conclusion."
     )
 
@@ -61,6 +67,9 @@ ANALYSIS RULES:
 
 - Base your analysis on the provided research findings.
 - Do not simply repeat the research.
+- Keep each list item to 1-2 sentences.
+- Use at most 5 items per list field.
+- Do not repeat or restate the same idea.
 - Explain why findings are important.
 - Identify relationships between benefits and challenges.
 - Consider practical implementation requirements.
@@ -71,6 +80,8 @@ ANALYSIS RULES:
 - Do not execute external tools.
 
 Return your analysis using the required structured format.
+Fill every field, keeping the output compact so it
+completes within the token limit.
 """
 
 
@@ -81,6 +92,7 @@ def build_analyst_chain():
     llm = ChatOllama(
         model=MODEL_NAME,
         temperature=0,
+        num_ctx=8192,
         num_predict=900,
     )
 
